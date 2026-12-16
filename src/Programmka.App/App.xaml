@@ -1,0 +1,29 @@
+<Application
+    x:Class="Programmka.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:hc="https://handyorg.github.io/handycontrol"
+    xmlns:styles="clr-namespace:Programmka.Resources.Styles">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <hc:ThemeResources />
+                <hc:Theme />
+
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Controls.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Fonts.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Themes/Light.Blue.xaml" />
+
+                <ResourceDictionary Source="/Programmka;component/Resources/Styles/HelpMarkStyle.xaml" />
+                <ResourceDictionary Source="/Programmka;component/Resources/Styles/TabContentBorderStyle.xaml" />
+                <ResourceDictionary Source="/Programmka;component/Resources/Styles/TabItemStyle.xaml" />
+                <ResourceDictionary Source="/Programmka;component/Resources/Styles/ContentControlForToggleButtonStyle.xaml" />
+                <ResourceDictionary Source="/Programmka;component/Resources/Styles/ToggleButtonStyle.xaml" />
+                <ResourceDictionary Source="/Programmka;component/Resources/Styles/ButtonStyle.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            
+            <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+            <styles:BoolToVisibilityInverseConverter x:Key="BoolToVisInverse" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

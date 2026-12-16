@@ -1,23 +1,20 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-        
-    <Nullable>enable</Nullable>
+    <AssemblyName>Programmka</AssemblyName>
+    <RootNamespace>Programmka</RootNamespace>
     
     <UseWPF>true</UseWPF>
 
     <SelfContained>true</SelfContained>
 	<PublishSingleFile>true</PublishSingleFile>
-	<PublishCompressed>true</PublishCompressed>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+	<EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
     
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Resources\RS1.ico</ApplicationIcon>
-    <Platforms>AnyCPU;x64</Platforms>
-    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
-    <AssemblyVersion>1.0.4</AssemblyVersion>
-    <FileVersion>1.0.4</FileVersion>
-    <TargetFramework>net11.0-windows10.0.26100.0</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
   </PropertyGroup>
 
   <ItemGroup>
@@ -60,12 +57,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
-    <PackageReference Include="ControlzEx" Version="7.0.4" />
-    <PackageReference Include="HandyControls" Version="3.7.0" />
-    <PackageReference Include="MahApps.Metro" Version="3.0.0" />
-    <PackageReference Include="Microsoft.Xaml.Behaviors.Wpf" Version="1.1.161" />
-    <PackageReference Include="SixLabors.ImageSharp" Version="4.1.4" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="HandyControls" />
+    <PackageReference Include="MahApps.Metro" />
+    <PackageReference Include="Microsoft.Xaml.Behaviors.Wpf" />
   </ItemGroup>
 
   <ItemGroup>
@@ -179,4 +174,11 @@
     </Compile>
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="../Programmka.Windows/Programmka.Windows.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Programmka.Tests" />
+  </ItemGroup>
 </Project>

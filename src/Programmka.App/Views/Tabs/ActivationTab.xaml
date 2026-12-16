@@ -1,0 +1,19 @@
+<UserControl x:Class="Programmka.Views.Tabs.ActivationTab"
+    HorizontalContentAlignment="Stretch"
+    VerticalContentAlignment="Stretch"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:hc="https://handyorg.github.io/handycontrol"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:styles="clr-namespace:Programmka.Resources.Styles">
+    <StackPanel Margin="30,30,500,200">
+        <Button
+            Margin="0,0,0,20"
+            Command="{Binding ActivateWindowsCommand}"
+            Content="Запустить скрипт активации Windows\Office" />
+        <Button
+            Margin="0,0,0,20"
+            Command="{Binding ActivateWinRarCommand}"
+            Content="Активировать WinRar" />
+    </StackPanel>
+</UserControl>

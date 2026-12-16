@@ -3,7 +3,6 @@ using System.Diagnostics;
 using System.IO;
 using System.Text;
 using System.Threading.Tasks;
-using System.Windows;
 
 namespace Programmka.Services
 {
@@ -28,6 +27,7 @@ namespace Programmka.Services
                 await process.WaitForExitAsync();
             }
         }
+
         public static async Task RunInCMD(string command, bool isVisible = false, bool waitForExit = true)
         {
             var startInfo = new ProcessStartInfo
@@ -47,9 +47,9 @@ namespace Programmka.Services
             if (waitForExit)
             {
                 if (isVisible)
-                    process.WaitForExit();            // синхронное ожидание
+                    process.WaitForExit();            // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
                 else
-                    await process.WaitForExitAsync(); // асинхронное ожидание
+                    await process.WaitForExitAsync(); // пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
             }
         }
 
@@ -77,7 +77,7 @@ namespace Programmka.Services
                         File.Delete(tempBatPath);
                     }
                 }
-                catch (Exception e) { MessageBox.Show(e.Message); }
+                catch (Exception e) { SystemOperationErrors.Report(e); }
             });
             return Task.CompletedTask;
         }
@@ -86,9 +86,8 @@ namespace Programmka.Services
         {
             string shell = File.Exists(@"C:\Program Files\PowerShell\7\pwsh.exe") ? "pwsh.exe" : "powershell.exe";
 
-            if (showWindow) // Запуск в отдельном окне (без перехвата вывода)
+            if (showWindow) // пїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ (пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ)
             {
-
                 using var process = Process.Start(new ProcessStartInfo
                 {
                     FileName = shell,
@@ -96,10 +95,12 @@ namespace Programmka.Services
                     UseShellExecute = true,
                     Verb = "runas"
                 });
+                if (process is null)
+                    throw new InvalidOperationException("PowerShell did not start.");
                 await process.WaitForExitAsync();
                 return process.ExitCode;
             }
-            else            // Скрытый запуск с перехватом вывода
+            else            // пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ
             {
                 var tcs = new TaskCompletionSource<int>();
                 var process = new Process

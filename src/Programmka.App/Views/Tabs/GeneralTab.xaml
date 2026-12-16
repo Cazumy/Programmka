@@ -1,0 +1,38 @@
+<UserControl x:Class="Programmka.Views.Tabs.GeneralTab"
+    HorizontalContentAlignment="Stretch"
+    VerticalContentAlignment="Stretch"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:hc="https://handyorg.github.io/handycontrol"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:styles="clr-namespace:Programmka.Resources.Styles">
+    <StackPanel
+        Margin="0,0,40,0"
+        HorizontalAlignment="Right"
+        VerticalAlignment="Center">
+        <Grid Margin="0,0,0,8">
+            <ContentControl
+                styles:TextProperties.StatusText="{Binding Hibernation.StatusText}"
+                Content="Гибернация"
+                Style="{StaticResource ToggleButtonBackgroundStyle}"
+                Tag="pack://application:,,,/Programmka;component/Resources/Images/Icons/hibernation.png" />
+            <ToggleButton IsChecked="{Binding Hibernation.IsChecked}" IsEnabled="{Binding Hibernation.CanChange}" ToolTip="Отключение гибернации также может отключить быстрый запуск Windows." />
+        </Grid>
+        <Grid Margin="0,0,0,8">
+            <ContentControl
+                styles:TextProperties.StatusText="{Binding MouseAcceleration.StatusText}"
+                Content="Акселерация мыши"
+                Style="{StaticResource ToggleButtonBackgroundStyle}"
+                Tag="pack://application:,,,/Programmka;component/Resources/Images/Icons/mouse-acceleration.png" />
+            <ToggleButton IsChecked="{Binding MouseAcceleration.IsChecked}" />
+        </Grid>
+        <Grid Margin="0,0,0,8">
+            <ContentControl
+                styles:TextProperties.StatusText="{Binding KeySticking.StatusText}"
+                Content="Залипание клавиш"
+                Style="{StaticResource ToggleButtonBackgroundStyle}"
+                Tag="pack://application:,,,/Programmka;component/Resources/Images/Icons/key-sticking.png" />
+            <ToggleButton IsChecked="{Binding KeySticking.IsChecked}" />
+        </Grid>
+    </StackPanel>
+</UserControl>

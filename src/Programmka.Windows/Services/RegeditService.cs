@@ -1,6 +1,5 @@
-﻿using Microsoft.Win32;
+using Microsoft.Win32;
 using System;
-using System.Windows;
 
 namespace Programmka.Services
 {
@@ -67,7 +66,7 @@ namespace Programmka.Services
                     return (T)Convert.ChangeType(value, typeof(T));
                 }
             }
-            catch (Exception e) { MessageBox.Show(e.Message); }
+            catch (Exception e) { SystemOperationErrors.Report(e); }
 
             return fallback;
         }
@@ -118,7 +117,7 @@ namespace Programmka.Services
                 using var hKey = baseKey.OpenSubKey(key, true);
                 hKey?.DeleteValue(name);
             }
-            catch { MessageBox.Show("Something went wrong..."); }
+            catch (Exception error) { SystemOperationErrors.Report(error); }
         }
         public static void DeleteSubkey(string key, string subkey)
         {
@@ -127,7 +126,7 @@ namespace Programmka.Services
                 using var fullKey = Registry.LocalMachine.CreateSubKey(key, true);
                 fullKey.DeleteSubKeyTree(subkey, false);
             }
-            catch { MessageBox.Show("Something went wrong..."); }
+            catch (Exception error) { SystemOperationErrors.Report(error); }
         }
 
         public static void SetWallpaperCompressionQuality(int quality) // ллееньньььпщпьупыкшщзт

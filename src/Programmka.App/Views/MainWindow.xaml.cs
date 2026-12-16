@@ -1,6 +1,4 @@
-﻿using MahApps.Metro.Controls;
 using Programmka.ViewModels;
-using System.Text;
 using System.Windows;
 using System.Windows.Shell;
 
@@ -8,11 +6,10 @@ namespace Programmka.Views;
 
 public partial class MainWindow : Window
 {
-    public MainWindow()
+    public MainWindow(MainViewModel viewModel)
     {
         InitializeComponent();
-        DataContext = new MainViewModel();
-        Encoding.RegisterProvider(CodePagesEncodingProvider.Instance); // для поддержки кодировок
+        DataContext = viewModel;
         var chrome = new WindowChrome
         {
             CaptionHeight = 0,
@@ -25,11 +22,26 @@ public partial class MainWindow : Window
     }
     private void DragWindow(object sender, System.Windows.Input.MouseButtonEventArgs e)
     {
-        if (e.ChangedButton == System.Windows.Input.MouseButton.Left && e.OriginalSource is DependencyObject element && !element.IsDescendantOf(ColorPicker))
+        if (e.ChangedButton == System.Windows.Input.MouseButton.Left && e.OriginalSource is DependencyObject element && !IsInsideColorPicker(element))
         {
             this.DragMove();
         }
     }
 
     private void CloseWindow(object sender, System.Windows.Input.MouseButtonEventArgs e) => this.Close();
+
+    private static bool IsInsideColorPicker(DependencyObject element)
+    {
+        for (DependencyObject? current = element; current is not null;)
+        {
+            if (current is HandyControl.Controls.ColorPicker)
+                return true;
+
+            current = current is System.Windows.Media.Visual or System.Windows.Media.Media3D.Visual3D
+                ? System.Windows.Media.VisualTreeHelper.GetParent(current)
+                : LogicalTreeHelper.GetParent(current);
+        }
+
+        return false;
+    }
 }

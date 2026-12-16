@@ -1,0 +1,200 @@
+<Window
+    x:Class="Programmka.Views.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+
+    xmlns:hc="https://handyorg.github.io/handycontrol"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+    xmlns:tabs="clr-namespace:Programmka.Views.Tabs"
+
+    Title="Programmka"
+
+    Width="1100" Height="680"
+    MinWidth="1100" MinHeight="680"
+
+    Background="#01FFFFFF"
+
+    MouseLeftButtonDown="DragWindow"
+
+    ResizeMode="NoResize"
+    SnapsToDevicePixels="True"
+    WindowStartupLocation="CenterScreen"
+    WindowStyle="None">
+
+    <i:Interaction.Triggers>
+        <i:EventTrigger EventName="Closing">
+            <i:InvokeCommandAction Command="{Binding MainWindowClosingCommand}" />
+        </i:EventTrigger>
+        <i:EventTrigger EventName="Loaded">
+            <i:InvokeCommandAction Command="{Binding MainWindowLoadedCommand}" />
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
+
+    <Window.Triggers>
+        <EventTrigger RoutedEvent="Window.Loaded">
+            <BeginStoryboard>
+                <Storyboard>
+                    <DoubleAnimation
+                        AutoReverse="False"
+                        Storyboard.TargetProperty="(Window.Opacity)"
+                        From="0.0"
+                        To="1.0"
+                        Duration="0:0:.5" />
+                </Storyboard>
+            </BeginStoryboard>
+        </EventTrigger>
+    </Window.Triggers>
+
+    <Window.Resources>
+        <Style TargetType="{x:Type Window}">
+            <Setter Property="FontFamily" Value="Roboto" />
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Border
+            x:Name="CloseButton"
+            Width="44"
+            Height="38"
+            Margin="2"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Top"
+            Panel.ZIndex="2"
+            shell:WindowChrome.IsHitTestVisibleInChrome="True"
+            Cursor="Hand"
+            PreviewMouseLeftButtonDown="CloseWindow">
+            <Border.Triggers>
+                <EventTrigger RoutedEvent="MouseEnter">
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <ColorAnimation
+                                Storyboard.TargetName="CloseText"
+                                Storyboard.TargetProperty="Foreground.Color"
+                                To="#626255"
+                                Duration="0:0:0.085" />
+                        </Storyboard>
+                    </BeginStoryboard>
+                </EventTrigger>
+                <EventTrigger RoutedEvent="MouseLeave">
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <ColorAnimation
+                                Storyboard.TargetName="CloseText"
+                                Storyboard.TargetProperty="Foreground.Color"
+                                To="#C6C6BD"
+                                Duration="0:0:0.1" />
+                        </Storyboard>
+                    </BeginStoryboard>
+                </EventTrigger>
+            </Border.Triggers>
+            <TextBlock
+                x:Name="CloseText"
+                Width="35"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                FontSize="25"
+                Foreground="#C6C6BD"
+                Text="X"
+                TextAlignment="Center" />
+        </Border>
+        <Border
+            BorderBrush="#10100E"
+            BorderThickness="4"
+            CornerRadius="10">
+            <Border.Background>
+                <RadialGradientBrush>
+                    <GradientStop Offset="1" Color="#2B2B26" />
+                    <GradientStop Offset="0" Color="#FF61615F" />
+                </RadialGradientBrush>
+            </Border.Background>
+            <Grid>
+                <Border
+                    Height="38"
+                    VerticalAlignment="Top"
+                    Background="#FF1B1B18"
+                    CornerRadius="6 6 0 0">
+                    <Grid>
+                        <TextBlock
+                            Width="150px"
+                            Margin="12,0,0,0"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            FontSize="18"
+                            Foreground="White"
+                            Text="{Binding ProgrammVersion}" />
+                        <Button
+                            Width="260"
+                            Command="{Binding UpdateAppCommand}"
+                            Content="Доступно обновление"
+                            Cursor="Hand"
+                            Visibility="{Binding UpdateAvailable, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                    </Grid>
+                </Border>
+                <Grid
+                    Height="64"
+                    Margin="0,38,0,0"
+                    VerticalAlignment="Top">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="410" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="64" />
+                        <ColumnDefinition Width="64" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock
+                        x:Name="TabItemDescription"
+                        Grid.Column="1"
+                        Height="38"
+                        Margin="0,10,0,0"
+                        FontSize="18"
+                        Foreground="White"
+                        Text="{Binding TabItemDescription, Mode=OneWay, NotifyOnTargetUpdated=True}"
+                        TextAlignment="Center"
+                        TextWrapping="WrapWithOverflow" />
+                    <hc:LoadingCircle
+                        x:Name="LoadingCircleObject"
+                        Grid.Column="2"
+                        Width="24"
+                        Height="24"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        IsRunning="True"
+                        Visibility="{Binding LoadingStatus, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                    <Image
+                        Grid.Column="3"
+                        Margin="6"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Source="pack://application:,,,/Programmka;component/Resources/Images/win10.png" />
+                </Grid>
+                <TabControl
+                    Margin="16,38,16,0"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    TabStripPlacement="Top">
+                    <TabItem x:Name="BaseTweaksItem" Tag="pack://application:,,,/Programmka;component/Resources/Images/Icons/home.png">
+                        <tabs:GeneralTab />
+                    </TabItem>
+                    <TabItem x:Name="FileExplorerItem" Tag="pack://application:,,,/Programmka;component/Resources/Images/Icons/file-explorer.png">
+                        <tabs:ExplorerTab />
+                    </TabItem>
+                    <TabItem x:Name="DesktopItem" Tag="pack://application:,,,/Programmka;component/Resources/Images/Icons/desktop.png">
+                        <tabs:DesktopTab />
+                    </TabItem>
+                    <TabItem x:Name="ActivationItem" Tag="pack://application:,,,/Programmka;component/Resources/Images/Icons/activation.png">
+                        <tabs:ActivationTab />
+                    </TabItem>
+                    <TabItem x:Name="FixesItem" Tag="pack://application:,,,/Programmka;component/Resources/Images/Icons/fix.png">
+                        <tabs:FixesTab />
+                    </TabItem>
+                    <TabItem x:Name="Downloads" Tag="pack://application:,,,/Programmka;component/Resources/Images/Icons/download.png">
+                        <tabs:DownloadsTab />
+                    </TabItem>
+                    <TabItem Tag="pack://application:,,,/Programmka;component/Resources/Images/Icons/cleanup.png">
+                        <tabs:CleanupTab />
+                    </TabItem>
+                </TabControl>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
